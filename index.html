@@ -1,0 +1,68 @@
+import React, { useState } from "react"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { motion } from "framer-motion";
+
+export default function SiteEstudosAI() { const [pergunta, setPergunta] = useState(""); const [resposta, setResposta] = useState("");
+
+const responder = () => { if (!pergunta) return;
+
+setResposta(
+  "Resposta gerada pela IA: Este é um exemplo de resposta automática para ajudar nos estudos. Você pode conectar uma IA real futuramente (como ChatGPT API)."
+);
+
+};
+
+return ( <div className="min-h-screen bg-gray-100 p-6 grid gap-6"> <motion.h1 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-3xl font-bold text-center" > 📚 Plataforma de Estudos com IA </motion.h1>
+
+<Card className="rounded-2xl shadow-lg">
+    <CardContent className="p-6 grid gap-4">
+      <p className="text-lg">
+        Faça uma pergunta para a IA e receba uma resposta automática.
+      </p>
+
+      <Input
+        placeholder="Digite sua pergunta..."
+        value={pergunta}
+        onChange={(e) => setPergunta(e.target.value)}
+      />
+
+      <Button onClick={responder}>Perguntar para IA</Button>
+
+      {resposta && (
+        <div className="bg-gray-50 p-4 rounded-xl shadow">
+          {resposta}
+        </div>
+      )}
+    </CardContent>
+  </Card>
+
+  <Card className="rounded-2xl shadow-lg">
+    <CardContent className="p-6 grid gap-4">
+      <h2 className="text-xl font-semibold">🖼️ Imagens Educativas</h2>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Basic_Algebra.png"
+          alt="Matemática"
+          className="rounded-2xl"
+        />
+
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Solar_sys8.jpg"
+          alt="Sistema Solar"
+          className="rounded-2xl"
+        />
+
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/5/5d/DNA_double_helix_vertical.png"
+          alt="DNA"
+          className="rounded-2xl"
+        />
+      </div>
+    </CardContent>
+  </Card>
+
+  <footer className="text-center text-sm text-gray-500">
+    Criado para alunos compartilharem perguntas e respostas com ajuda de IA.
+  </footer>
+</div>
+
+); }
